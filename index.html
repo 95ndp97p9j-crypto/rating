@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оценить</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 32px; }
+    button { font-size: 18px; padding: 12px 24px; margin: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>Оцените работу</h3>
+  <div>
+    <button onclick="send(1)">1 ★</button>
+    <button onclick="send(2)">2 ★</button>
+    <button onclick="send(3)">3 ★</button>
+    <button onclick="send(4)">4 ★</button>
+    <button onclick="send(5)">5 ★</button>
+  </div>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    function send(rating) {
+      tg.sendData(JSON.stringify({ rating }));
+    }
+  </script>
+</body>
+</html>
